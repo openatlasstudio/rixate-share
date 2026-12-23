@@ -13,7 +13,7 @@ class Settings:
     url: str = "http://localhost:8000"      # public address, without a trailing slash
     data: Path = Path("data")               # database and encrypted files
     name: str = "Rixate Share"
-    source_url: str = "https://github.com/rixatehq/share"
+    source_url: str = "https://github.com/openatlasstudio/rixate-share"
     contact: str = ""                       # e-mail address in the footer
     capacity: int = 85 * GIB                # total size of all stored files
     max_send: int = 20 * GIB                # one send
