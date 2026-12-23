@@ -1,0 +1,21 @@
+{% extends "open.html" %}
+{% block title %}{{ t.status.title }} | {{ settings.name }}{% endblock %}
+{% block script %}status.js{% endblock %}
+{% block heading %}{{ t.status.title }}{% endblock %}
+{% block content %}
+<div class="card">
+  <p class="hint">{{ t.status.intro }}</p>
+  <p id="loading" role="status">{{ t.status.loading }}</p>
+  <div id="result" hidden>
+    <p><span class="label" id="state"></span></p>
+    <dl id="facts"></dl>
+    <p id="advice"></p>
+  </div>
+  <p class="error" id="error" role="alert" hidden></p>
+  <div class="buttons">
+    <button type="button" class="button" id="delete" data-id="{{ id }}" hidden>{{ t.ready.delete }}</button>
+    <a class="button primary" href="{{ home }}">{{ t.status.new }}</a>
+  </div>
+  <noscript><p class="error">{{ t.errors.no_script }}</p></noscript>
+</div>
+{% endblock %}

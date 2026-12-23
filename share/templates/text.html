@@ -1,0 +1,23 @@
+{% extends "open.html" %}
+{% block title %}{{ t.text.title }} | {{ settings.name }}{% endblock %}
+{% block script %}open-text.js{% endblock %}
+{% block heading %}{{ t.text.title }}{% endblock %}
+{% block content %}
+<div class="card" id="closed">
+  <span class="circle big">{{ icons.lock() }}</span>
+  <p>{{ t.text.once if found.last else t.text.many }}</p>
+  <p class="error" id="error" role="alert" hidden></p>
+  <button type="button" class="button primary" id="show" data-id="{{ id }}" disabled>{{ t.text.show }}</button>
+  <p class="hint">{{ t.open.unexpected }}</p>
+  <noscript><p class="error">{{ t.errors.no_script }}</p></noscript>
+</div>
+{{ password_form(t.text.password, t.text.wrong_password) }}
+<div class="card" id="opened" hidden>
+  <h2>{{ t.text.decrypted }}</h2>
+  <pre id="content" tabindex="0"></pre>
+  <button type="button" class="button primary" id="copy">{{ t.text["copy"] }}</button>
+  <p class="hint" id="deleted">{{ t.text.deleted }}</p>
+</div>
+{{ gone(hidden=true) }}
+{{ own() }}
+{% endblock %}

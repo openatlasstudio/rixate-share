@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{% endblock %}</title>
+{% block meta %}
+<meta name="robots" content="noindex">
+{% endblock %}
+<meta name="theme-color" content="#2A3BD6">
+<link rel="icon" href="{{ static }}/img/icon.png" type="image/png">
+<link rel="preload" href="{{ static }}/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ static }}/css/share.css">
+{% include "site/head.html" ignore missing %}
+</head>
+<body>
+<header class="top row">
+  <a class="logo" href="{{ home }}" aria-label="{{ t.nav.home }}">{{ t.nav.logo }}</a>
+  {% include "site/header.html" ignore missing %}
+</header>
+<main>
+{% block main %}{% endblock %}
+</main>
+<footer class="row">
+  <nav aria-label="{{ t.nav.links }}">
+    <a href="{{ home }}#how">{{ t.nav.how }}</a>
+    <a href="{{ settings.source_url }}">{{ t.nav.source }}</a>
+    {% include "site/footer.html" ignore missing %}
+    {% if settings.contact %}
+    <a href="mailto:{{ settings.contact }}">{{ t.nav.contact }}</a>
+    {% endif %}
+  </nav>
+  {% set other_lang = "en" if lang == "nl" else "nl" %}
+  <a href="{{ other }}" lang="{{ other_lang }}" hreflang="{{ other_lang }}" data-language="{{ other_lang }}" {{ "data-keep-key" if id }}>{{ t.nav.language }}</a>
+</footer>
+<script type="application/json" id="page-data">{{ {"words": script_words, "limits": limits}|tojson }}</script>
+<script type="module" src="{{ static }}/js/{% block script %}page.js{% endblock %}"></script>
+</body>
+</html>

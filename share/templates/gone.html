@@ -1,0 +1,7 @@
+{% extends "open.html" %}
+{% block title %}{{ t.gone.title }} | {{ settings.name }}{% endblock %}
+{% block heading %}{{ t.gone.title }}{% endblock %}
+{% block content %}
+<p class="under">{{ t.gone.intro }}</p>
+{{ gone() }}
+{% endblock %}

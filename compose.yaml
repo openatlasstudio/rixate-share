@@ -1,0 +1,12 @@
+services:
+  share:
+    build: .
+    restart: unless-stopped
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: ["./data:/data"]
+    environment:
+      SHARE_URL: https://share.example.com
+      SHARE_NAME: Share
+      SHARE_CONTACT: ""
+      SHARE_CAPACITY_GB: 85
+      FORWARDED_ALLOW_IPS: 172.16.0.0/12,192.168.0.0/16

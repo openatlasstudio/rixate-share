@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% import "icons.html" as icons %}
+{% macro gone(hidden=false) %}
+<div class="card" id="gone" {{ "hidden" if hidden }}>
+  {% if hidden %}<h2 id="gone-title" tabindex="-1">{{ t.gone.title }}</h2>{% endif %}
+  <p>{{ t.gone.text }}</p>
+  <p class="hint">{{ t.gone.hint }}</p>
+  <a class="button" href="{{ home }}">{{ t.gone.send }}</a>
+</div>
+{% endmacro %}
+{% macro password_form(needed, wrong) %}
+<form class="card" id="password-form" hidden>
+  <p>{{ needed }}</p>
+  <label for="password">{{ t.open.password }}</label>
+  <div class="unlock">
+    <input type="password" id="password" autocomplete="off">
+    <button class="button primary" id="unlock">{{ t.open.unlock }}</button>
+  </div>
+  <p class="error" id="password-error" role="alert" hidden>{{ wrong }}</p>
+</form>
+{% endmacro %}
+{% macro own() %}
+<p class="own">{{ t.open.own }} <a href="{{ home }}">{{ t.open.own_link }}</a></p>
+{% endmacro %}
+{% block main %}
+<div class="hero one">
+  <h1>{% block heading %}{% endblock %}</h1>
+  {% block content %}{% endblock %}
+</div>
+{% endblock %}

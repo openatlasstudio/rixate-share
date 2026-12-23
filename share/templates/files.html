@@ -1,0 +1,57 @@
+{% extends "open.html" %}
+{% block title %}{{ t.files.title }} | {{ settings.name }}{% endblock %}
+{% block script %}open-files.js{% endblock %}
+{% block heading %}{{ t.files.title }}{% endblock %}
+{% block content %}
+<div class="card" id="closed">
+  <span class="circle big">{{ icons.lock() }}</span>
+  <p>{{ t.files.once if found.last else t.files.many }}</p>
+  <p class="notice">{{ t.files.same_tab }}</p>
+  <p class="error" id="error" role="alert" hidden></p>
+  <button type="button" class="button primary" id="view" data-id="{{ id }}" disabled>{{ t.files.view }}</button>
+  <p class="hint"><strong>{{ t.files.expected }}</strong> {{ t.files.virus }}</p>
+  <noscript><p class="error">{{ t.errors.no_script }}</p></noscript>
+</div>
+{{ password_form(t.files.password, t.files.wrong_password) }}
+<div class="card" id="files" hidden>
+  <h2 id="files-title" tabindex="-1"></h2>
+  <ul class="files" id="file-list"></ul>
+  <button type="button" class="button primary" id="download-all">{{ t.files.download_all }}</button>
+  <p class="hint" id="files-note" hidden></p>
+  <p class="hint" id="files-busy" role="status"></p>
+  <p class="error" id="files-error" role="alert" hidden></p>
+  <div id="done" hidden>
+    <p class="notice" id="done-text"></p>
+    <p class="hint">{{ t.files.missing }}</p>
+    <div id="save-again-box" hidden>
+      <p class="hint">{{ t.files.save_again_title }}</p>
+      <div class="buttons" id="save-again"></div>
+    </div>
+  </div>
+  <p class="hint"><strong>{{ t.files.expected }}</strong> {{ t.files.virus }}</p>
+</div>
+{{ gone(hidden=true) }}
+<div class="card" id="report" hidden>
+  <h2>{{ t.report.title }}</h2>
+  <form id="report-form">
+    <p>{{ t.report.intro }}</p>
+    <label for="reason">{{ t.report.reason }}</label>
+    <select id="reason">
+      {% for reason in t.report.reasons %}
+      <option>{{ reason }}</option>
+      {% endfor %}
+    </select>
+    <label for="explanation">{{ t.report.more }}</label>
+    <textarea id="explanation" rows="3" maxlength="400" placeholder="{{ t.report.placeholder }}"></textarea>
+    <p class="hint"><strong>{{ t.report.note_title }}</strong> {{ t.report.note }}</p>
+    <p class="error" id="report-error" role="alert" hidden></p>
+    <div class="buttons">
+      <button class="button primary" id="report-send">{{ t.report.send }}</button>
+      <button type="button" class="button" id="report-back">{{ t.report.back }}</button>
+    </div>
+  </form>
+  <p id="report-result" tabindex="-1" hidden></p>
+</div>
+{{ own() }}
+<p class="own" id="report-line"><button type="button" id="report-open" aria-expanded="false" aria-controls="report">{{ t.report.open }}</button></p>
+{% endblock %}

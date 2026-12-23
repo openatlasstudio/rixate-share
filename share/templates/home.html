@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+{% import "icons.html" as icons %}
+{% macro choice(name, label, values, options, default) %}
+<div class="choice" role="radiogroup" aria-labelledby="{{ name }}-label">
+  <span id="{{ name }}-label">{{ label }}</span>
+  <div class="options">
+    {% for value in values %}
+    <label><input type="radio" name="{{ name }}" value="{{ value }}" {{ "checked" if value == default }}><span>{{ options[value|string] }}</span></label>
+    {% endfor %}
+  </div>
+</div>
+{% endmacro %}
+{% block title %}{{ t.home.title }}{% endblock %}
+{% block meta %}
+<meta name="description" content="{{ t.home.description }}">
+<link rel="canonical" href="{{ settings.url }}{{ home }}">
+<link rel="alternate" hreflang="en" href="{{ settings.url }}/">
+<link rel="alternate" hreflang="nl" href="{{ settings.url }}/nl/">
+<link rel="alternate" hreflang="x-default" href="{{ settings.url }}/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ t.home.title }}">
+<meta property="og:description" content="{{ t.home.description }}">
+<meta property="og:url" content="{{ settings.url }}{{ home }}">
+{% include "site/home-head.html" ignore missing %}
+{% endblock %}
+{% block script %}home.js{% endblock %}
+{% block main %}
+<div class="hero">
+  <div class="intro">
+    <h1>{{ t.home.h1 }}</h1>
+    <p>{{ t.home.intro }}</p>
+    <a class="source" href="{{ settings.source_url }}" id="source">{{ icons.github() }}{{ t.home.source }}</a>
+  </div>
+  <div class="card">
+    <noscript><p class="error">{{ t.errors.no_script }}</p></noscript>
+    <form id="form" autocomplete="off" novalidate data-base="{{ base }}">
+      <div class="tabs" role="group" aria-label="{{ t.form.what }}">
+        <button type="button" data-kind="files" aria-pressed="true">{{ t.form.files }}</button>
+        <button type="button" data-kind="text" aria-pressed="false">{{ t.form.text }}</button>
+      </div>
+      <div id="files-part">
+        <input type="file" id="picker" multiple hidden>
+        <button type="button" class="drop" id="drop"><span class="plus" aria-hidden="true"></span><strong>{{ t.form.choose }}</strong><span class="drag">{{ t.form.drag }}</span></button>
+        <ul class="files" id="picked" hidden></ul>
+        <div class="total" id="total" hidden>
+          <p id="total-text"></p>
+          <div class="bar" id="total-bar" aria-hidden="true"><i></i></div>
+        </div>
+        <button type="button" class="drop small" id="add" hidden>+ {{ t.form.add }}</button>
+      </div>
+      <div id="text-part" hidden>
+        <label for="text">{{ t.form.text_label }}</label>
+        <textarea id="text" rows="4" maxlength="{{ limits.text }}" placeholder="{{ t.form.placeholder }}" spellcheck="false" autocapitalize="off"></textarea>
+        <p class="hint counter" id="counter"></p>
+      </div>
+      {{ choice("keep", t.form.keep, keep, t.form.keep_options, "24h") }}
+      <p class="hint" id="keep-note" hidden>{{ t.form.keep_big }}</p>
+      {{ choice("opens", t.form.opens, opens, t.form.opens_options, 1) }}
+      <p class="hint" id="opens-note" hidden>{{ t.form.opens_many }}</p>
+      <details>
+        <summary>{{ t.form.password }}</summary>
+        <label for="password">{{ t.form.password_label }}</label>
+        <input type="password" id="password" name="password" autocomplete="new-password" maxlength="200">
+        <p class="hint">{{ t.form.password_hint }}</p>
+      </details>
+      <p class="error" id="error" role="alert" hidden></p>
+      <p class="hint first" id="choose-first">{{ t.form.choose_first }}</p>
+      <button class="button primary" id="create" disabled>{{ t.form.create }}</button>
+    </form>
+
+    <section id="upload" hidden>
+      <h2 id="upload-title" tabindex="-1">{{ t.upload.title }}</h2>
+      <p>{{ t.upload.text }}</p>
+      <ul class="files" id="uploading"></ul>
+      <div class="total">
+        <p><span id="upload-total"></span><span id="upload-percent"></span></p>
+        <div class="bar" id="upload-bar" role="progressbar" aria-labelledby="upload-total" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+      </div>
+      <p class="hint" id="upload-now" aria-live="polite"></p>
+      <p class="notice" id="paused" role="status" hidden>{{ t.upload.paused }}</p>
+      <button type="button" class="button" id="cancel">{{ t.upload.cancel }}</button>
+    </section>
+
+    <section id="ready" hidden>
+      <h2 id="ready-title" tabindex="-1">{{ t.ready.title }}</h2>
+      <p id="summary"></p>
+      <input class="link" id="link" readonly aria-label="{{ t.ready.title }}">
+      <div class="buttons">
+        <button type="button" class="button primary" id="copy">{{ t.ready["copy"] }}</button>
+        <button type="button" class="button" id="delete">{{ t.ready.delete }}</button>
+        <a class="button" href="{{ home }}">{{ t.ready.another }}</a>
+      </div>
+      <p class="hint" id="ready-note" role="status">{{ t.ready.note }}</p>
+      <div id="pass-on">
+        <h3>{{ t.send.title }}</h3>
+        <div class="buttons">
+          <a class="button" id="send-mail">{{ t.send.mail }}</a>
+          <button type="button" class="button" id="send-native" hidden>{{ t.send.native }}</button>
+          <a class="button" id="send-whatsapp">WhatsApp</a>
+          <a class="button" id="send-teams" target="_blank" rel="noopener noreferrer">Teams</a>
+          <a class="button" id="send-telegram">Telegram</a>
+          <button type="button" class="button" id="send-copy">{{ t.send["copy"] }}</button>
+          <button type="button" class="button" id="send-qr" aria-expanded="false" aria-controls="qr">{{ t.send.qr }}</button>
+        </div>
+        <div class="qr" id="qr" hidden>
+          <div id="qr-code" role="img" aria-label="{{ t.send.qr_label }}"></div>
+          <div>
+            <h4>{{ t.send.qr_title }}</h4>
+            <p>{{ t.send.qr_text }}</p>
+            <p class="hint">{{ t.send.qr_note }}</p>
+          </div>
+        </div>
+        <p class="hint">{{ t.send.other }}</p>
+        <p class="hint">{{ t.send.password }}</p>
+      </div>
+      <div class="status-box" id="status-box" hidden>
+        <h3>{{ t.status.title }} <span class="label">{{ t.status.private }}</span></h3>
+        <p>{{ t.status.text }}</p>
+        <input class="link" id="status-link" readonly aria-label="{{ t.status.label }}">
+        <div class="buttons">
+          <button type="button" class="button" id="status-copy">{{ t.status["copy"] }}</button>
+          <a class="button" id="status-view" target="_blank" rel="noopener noreferrer">{{ t.status.view }}</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+{% include "site/below-hero.html" ignore missing %}
+
+<section class="wide" id="how">
+  <h2>{{ t.steps.title }}</h2>
+  <ol class="cards steps">
+    {% for title, text in t.steps["items"] %}
+    <li><span class="circle" aria-hidden="true">{{ loop.index }}</span><h3>{{ title }}</h3><p>{{ text }}</p></li>
+    {% endfor %}
+  </ol>
+</section>
+{% include "site/after-steps.html" ignore missing %}
+
+<section class="wide">
+  <h2>{{ t.flow.title }}</h2>
+  <ol class="cards flow">
+    {% for title, text in t.flow["items"] %}
+    <li><span class="circle">{{ icons.lock() if loop.index == 2 else icons.screen() }}</span><h3>{{ title }}</h3><p>{{ text }}</p></li>
+    {% endfor %}
+  </ol>
+  <ul class="notes">
+    <li><span class="circle" aria-hidden="true">#</span><p>{{ t.flow.key }}</p></li>
+    <li><span class="circle">{{ icons.info() }}</span><p>{{ t.flow.limits }}</p></li>
+    <li><span class="circle">{{ icons.code() }}</span><p>{{ t.flow.code }}</p></li>
+  </ul>
+</section>
+
+<section class="narrow">
+  <h2>{{ t.faq.title }}</h2>
+  {% for question, answer in t.faq["items"] %}
+  <details class="question" {{ "open" if loop.first }}><summary>{{ question }}</summary><p>{{ answer }}</p></details>
+  {% endfor %}
+</section>
+{% include "site/after-faq.html" ignore missing %}
+{% endblock %}
