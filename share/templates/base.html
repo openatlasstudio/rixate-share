@@ -32,6 +32,7 @@
   </nav>
   {% set other_lang = "en" if lang == "nl" else "nl" %}
   <a href="{{ other }}" lang="{{ other_lang }}" hreflang="{{ other_lang }}" data-language="{{ other_lang }}" {{ "data-keep-key" if id }}>{{ t.nav.language }}</a>
+  {% include "site/company.html" ignore missing %}
 </footer>
 <script type="application/json" id="page-data">{{ {"words": script_words, "limits": limits}|tojson }}</script>
 <script type="module" src="{{ static }}/js/{% block script %}page.js{% endblock %}"></script>

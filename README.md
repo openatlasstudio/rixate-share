@@ -1,7 +1,7 @@
 # Rixate Share
 
-Send files, passwords and short texts with a link that stops working after it has been used. The browser encrypts
-everything before the upload. The key is in the part of the link after the `#`, which browsers do not send to a server.
+Open source file sharing that you can run on your own server. Send files, passwords and short texts with a link that
+stops working after it has been used. The browser encrypts everything before the upload. The key is in the part of the link after the `#`, which browsers do not send to a server.
 
 This is the complete code of [rixate.com/share](https://rixate.com/share): the pages, the browser code and the server.
 Only our own header, statistics and advertising are not here.
