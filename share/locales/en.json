@@ -1,8 +1,8 @@
 {
   "home": {
-    "title": "{app}: open source file sharing with a one-time link",
-    "description": "Send files up to {max_send}, a password or text with a link that works once. Encrypted in your browser, then deleted. Free and open source, no account.",
-    "h1": "Send a file with a link that works once",
+    "title": "{app}: free, open source file sharing",
+    "description": "Send files up to {max_send}, a password or text with a link that expires. Encrypted in your browser, then deleted. Free and open source, no account.",
+    "h1": "Send a file with a link that expires",
     "intro": "Your file is encrypted in your browser before it is uploaded. Free and open source, up to {max_send}, no account needed.",
     "source": "View the code on GitHub"
   },

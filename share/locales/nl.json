@@ -1,8 +1,8 @@
 {
   "home": {
     "title": "{app}: bestanden versturen, gratis en open source",
-    "description": "Verstuur bestanden tot {max_send}, een wachtwoord of tekst via een link die één keer werkt. Versleuteld in je browser, daarna verwijderd. Gratis en open source, zonder account.",
-    "h1": "Verstuur een bestand met een link die één keer werkt",
+    "description": "Verstuur bestanden tot {max_send}, een wachtwoord of tekst via een link die vanzelf vervalt. Versleuteld in je browser, daarna verwijderd. Gratis en open source, zonder account.",
+    "h1": "Verstuur een bestand met een link die vanzelf vervalt",
     "intro": "Je bestand wordt in je browser versleuteld voordat het wordt geüpload. Gratis en open source, tot {max_send} en zonder account.",
     "source": "Bekijk de code op GitHub"
   },
